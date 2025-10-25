@@ -1,0 +1,64 @@
+﻿@model List<Products>
+
+@{
+	ViewData["Title"] = "Админ цонх";
+	Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<a asp-controller="Home" asp-action="Index" class="text-decoration-none text-black btn btn-light mt-3"><img src="~/icon/back.png" style="width:20px;height:20px;" />Үндсэн хуудас руу буцах</a>
+
+<form class="col-6 col-md-4 mb-2 mb-lg-0 me-lg-auto mt-3" role="search" asp-action="SearchProduct" asp-controller="Admin" style="display:flex;">
+	<input name="searchString" type="search" class="form-control" placeholder="Нэр, төрөл, брэндээр хайх..." aria-label="Search" required>
+	<button class="btn btn-dark" type="submit"><img src="~/icon/search.png" style="width:25px;height:25px;" /></button>
+</form>
+
+<div class="container my-5 flex-grow-1">
+	<h1 class="text-center mb-4">Бүтээгдэхүүний жагсаалт</h1>
+	<div class="table-responsive" id="table-container">
+		<table class="table table-bordered table-striped">
+			<thead class="table-primary">
+				<tr>
+					<th scope="col">Nº</th>
+					<th scope="col">Нэр</th>
+					<th scope ="col">Тайлбар</th>
+					<th scope="col">Төрөл</th>
+					<th scope="col">Брэнд</th>
+					<th scope="col">Үнэ</th>
+					<th scope="col">Тоо ширхэг</th>
+					<th scope="col">Зураг</th>
+					<th scope="col">Бүртгэсэн огноо</th>
+					<th scope="col">Засварласан огноо</th>
+					<th scope="col">Үйлдэл</th>
+				</tr>
+			</thead>
+			<tbody>
+				@foreach (var product in Model)
+				{
+					<tr>
+						<td>@product.ID</td>
+						<td>@product.ProductName</td>
+						<td style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;">@product.ProductDescription</td>
+						<td>@product.ProductType</td>
+						<td>@product.ProductBrand</td>
+						<td>@(product.ProductPrice)₮</td>
+						@if(product.StockQuantity == 0)
+						{
+							<td><p class="text-danger">Нөөц дууссан</p></td>
+						}
+						else
+						{
+							<td>@product.StockQuantity</td>
+						}
+						<td><img src="/products/@product.ImageFileName" width="100" /></td>
+						<td>@product.CreatedDate.ToString("MM/dd/yyyy")</td>
+						<td>@product.ModifiedDate.ToString("MM/dd/yyyy")</td>
+						<td style="white-space:nowrap">
+							<a class="btn btn-primary btn-sm" asp-controller="Admin" asp-action="Edit" asp-route-id="@product.ID">Засварлах</a>
+							<a class="btn btn-danger btn-sm" asp-controller="Admin" asp-action="Delete" asp-route-id="@product.ID" onclick="return confirm('Итгэлтэй байна уу?')">Арилгах</a>
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+</div>

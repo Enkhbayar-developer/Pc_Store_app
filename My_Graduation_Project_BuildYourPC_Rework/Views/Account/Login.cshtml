@@ -1,0 +1,50 @@
+﻿@using My_Graduation_Project_BuildYourPC_Rework.ViewModels;
+@model LoginViewModel;
+@{
+	ViewData["Title"] = "Нэвтрэх";
+	Layout = "~/Views/Shared/_AccountLayout.cshtml";
+}
+<div class="account-container">
+	<div class="account-box">
+		<h2 class="text-center mb-4">Нэвтрэх</h2>
+		<form asp-action="Login" method="post">
+			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+			<div class="mb-3">
+				<label asp-for="Email" class="form-label">Эмайл</label>
+				<input asp-for="Email" class="form-control" />
+				<span asp-validation-for="Email" class="text-danger"></span>
+			</div>
+			<div class="mb-3">
+				<label asp-for="Password" class="form-label">Нууц үг</label>
+				<input asp-for="Password" class="form-control" />
+				<span asp-validation-for="Password" class="text-danger"></span>
+			</div>
+			<div class="float-end">
+				<a asp-controller="Account" asp-action="VerifyEmail" class="text-decoration-none">
+					Нууц үгээ мартсан уу?
+				</a>
+			</div>
+			<div class="form-check mb-3">
+				<label class="form-check-label">
+					<input asp-for="RememberMe" class="form-check-input" />
+					@Html.DisplayNameFor(a=>a.RememberMe)
+				</label>
+			</div>
+			<div class="text-center align-items-center">
+				<input type="submit" value="Нэвтрэх" class="btn btn-primary w-100 p-2" />
+				<a>Эсвэл</a><br />
+				<a type="button" asp-controller="Account" asp-action="Register" class="btn btn-success w-100 p-2">Бүртгүүлэх</a>
+			</div>
+			<div class="text-center mt-3">
+				<a asp-controller="Home" asp-action="Index" class="text-decoration-none mt-3">Буцах</a>
+			</div>
+		</form>
+	</div>
+</div>
+
+
+@section Scripts{
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial.cshtml");
+	}
+}

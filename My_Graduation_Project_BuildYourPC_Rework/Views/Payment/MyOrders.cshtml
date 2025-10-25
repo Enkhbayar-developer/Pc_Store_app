@@ -1,0 +1,70 @@
+﻿@model List<OrderDetails>
+
+<a asp-controller="Profile" asp-action="Index" class="text-decoration-none text-black btn btn-light"><img src="~/icon/back.png" style="width:20px;height:20px;" />Буцах</a>
+@if(Model.Count == 0)
+{
+    <h1>Захиалга байхгүй байна</h1>
+}
+else
+{
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Миний захиалгууд</h1>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Nº</th>
+                        <th>Захиалгын дугаар</th>
+                        <th>Хэмжээ</th>
+                        <th>Утасны дугаар</th>
+                        <th>Дүүрэг</th>
+                        <th>Хороо</th>
+                        <th>Хаяг</th>
+                        <th>Үйл явц</th>
+                        <th>Огноо</th>
+                        @* <th>Action</th> *@
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model)
+                    {
+                        <tr>
+                            <td>@order.id</td>
+                            <td>@order.OrderNumber</td>
+                            <td>@(order.Amount)₮</td>
+                            <td>@order.PhoneNumber</td>
+                            <td>@order.ShipDistrict</td>
+                            <td>@order.ShipCommitee</td>
+                            <td>@order.ShipAddress</td>
+                            <td>
+                                @if (order.Process == "Pending")
+                                {
+                                    <p class="text-warning">Хүлээгдэж байна</p>
+                                }
+                                @if (order.Process == "Canceled")
+                                {
+                                   <p class="text-danger">Цуцлагдсан</p>
+                                }
+                                @if (order.Process == "Shipping")
+                                {
+                                   <p class="text-primary">Хүргэгдэж байна</p>
+                                }
+                                @if (order.Process == "Completed")
+                                {
+                                   <p class="text-success">Хүргэгдсэн</p>
+                                }
+                            </td>
+                            <td>@order.PaymentDate</td>
+                            @* <td>
+                            <button class="btn btn-primary btn-sm">Харах</button>
+                            <button class="btn btn-danger btn-sm">Цуцлах</button>
+                        </td> *@
+                        </tr>
+                    }
+                    <!-- Өөр баганууд нэмж болно -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+

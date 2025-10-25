@@ -1,0 +1,141 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - My_Graduation_Project_BuildYourPC_Rework</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/My_Graduation_Project_BuildYourPC_Rework.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <!--Хэрэглэгчийн хөтлөх хэсэг-->
+        <div class="px-3 py-2 bg-white border-bottom">
+            <div class="container">
+                <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+                    <a href="/" class="d-flex align-items-center my-2 my-lg-0 me-lg-auto text-white text-decoration-none">
+                        <img src="~/weblogo/logo.png" /> <span style="font-weight:bold;font-size:large;color:black;">BuildYourPC</span>
+                    </a>
+                    <form class="col-12 col-lg-auto mb-2 mb-lg-0 me-lg-auto" role="search" asp-action="Search" asp-controller="Home" style="display:flex;">
+                        <input name="searchString" type="search" class="form-control" placeholder="Хайх..." aria-label="Search" required>
+                        <button class="btn btn-dark" type="submit"><img src="~/icon/search.png" style="width:25px;height:25px;"/></button>
+                    </form>
+                    @if (User.IsInRole("Administrator"))
+                    {
+                        <a asp-controller="Admin" asp-action="Index" class="btn btn-success text-decoration-none text-white"><img src="~/icon/adminwh.png" style="height:30px;width:30px;"/>Админ цонх</a>
+                    }
+                    <partial name="_LoginPartial" />
+                    <a asp-controller="Profile" asp-action="Index" style="margin:0 10px;text-decoration:none;color:black;border:1px solid black;padding:10px 20px;">Профайл<img src="~/icon/user.png" style="width:25px;height:25px;"/></a>
+                    <a asp-controller="Cart" asp-action="Index" style="text-decoration:none;border:1px solid black;padding:10px 20px;color:black;">Сагс<img src="~/icon/cart.png" style="width:25px;height:25px;"/></a>
+                </div>
+            </div>
+        </div>
+        <!--Бүтээгдэхүүн хөтлөх хэсэг-->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white" aria-label="Fifth navbar example">
+            <div class="container-fluid">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample05" aria-controls="navbarsExample05" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarsExample05">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Productdisplay">Бүгд</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Суурин компьютер</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="Computer">Бүгд</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="GamingPC">Gaming компьютер</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="OfficePC">Оффис компьютер</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">График карт</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="GraphicsCard">Бүгд</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="NvidiaGPU">Nvidia</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="AMDGPU">AMD</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="IntelGPU">Intel</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Процессор</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="CPU">Бүгд</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="IntelCPU">Intel</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="AMDCPU">AMD</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Сэлбэг</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="CPUFan">CPU хөргүүр</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="MotherBoard">Эх хавтан</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="RAM">Шуурхай санах ой</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="SSD">Хард диск(SSD/NVME)</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="HDD">Хард диск(HDD)</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="PowerSupply">Тэжээлийн блок</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="Case">Кейс</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Дагалдах хэрэгсэл</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="Monitor">Дэлгэц</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="Mouse">Хулгана</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="Keyboard">Гар</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="Headset">Чихэвч</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="MousePad">Хулганы пад</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="Microphone">Микрофон</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="WebCamera">Веб камер</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="Speaker">Спикер</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="Controller">Контроллер</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Нэмэлт зүйлс</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="Software">Үйлдлийн систем</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="ConsoleGame">Тоглоом</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="Programm">Программ</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="ExternalHard">Нэмэлт хард</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="CaseFan">Кейсны сэнс</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="FanControl">Сэнсний удирдлага</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="ThermaPaste">Thermal paste</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Бусад төхөөрөмж</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="Notebook">Зөөврийн компьютер</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="Console">Консоль</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="Tablet">Таблет</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="Phone">Утас</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="MobileAccessories">Дагалдах хэрэгсэл(утас, таблет)</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - My_Graduation_Project_BuildYourPC_Rework - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/Home.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

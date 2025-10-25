@@ -1,0 +1,50 @@
+﻿@model List<Users>
+
+@{
+	ViewData["Title"] = "Админ цонх";
+	Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<a asp-controller="Admin" asp-action="Index" class="text-decoration-none text-black btn btn-light mt-3"><img src="~/icon/back.png" style="width:20px;height:20px;" />Буцах</a>
+
+<form class="col-6 col-lg-4 mb-2 mb-lg-0 me-lg-auto mt-3" role="search" asp-action="SearchUser" asp-controller="Admin" style="display:flex;">
+	<input name="searchstring" type="search" class="form-control" placeholder="Хэрэглэгчийн ID-аар хайх..." aria-label="Search" required>
+	<button class="btn btn-dark" type="submit"><img src="~/icon/search.png" style="width:25px;height:25px;" /></button>
+</form>
+
+<div class="container my-5">
+	<h1 class="text-center mb-4">Хэрэглэгчийн жагсаалт</h1>
+	<div class="table-responsive">
+		<table class="table table-bordered table-striped">
+			<thead class="table-primary">
+				<tr>
+					<th scope="col">id</th>
+					<th scope="col">Эмайл</th>
+					<th scope="col">Нэр</th>
+					<th scope="col">Хэрэглэгчийн нэр</th>
+					<th scope="col">Утасны дугаар</th>
+					<th scope="col">Үйлдэл</th>
+				</tr>
+			</thead>
+			<tbody>
+				@foreach (var user in Model)
+				{
+					<tr>
+						<td>@user.Id</td>
+						<td>@user.Email</td>
+						<td>@user.FullName</td>
+						<td>@user.UserName</td>
+						<td>@user.PhoneNumber</td>
+						@* <td><span class="badge bg-warning">Pending</span></td> *@
+						@if (user.Id != "ae4de57a-4470-433e-9a89-8755dd0d92e6")
+						{
+							<td>
+								<a class="btn btn-sm btn-danger" asp-controller="Admin" asp-action="DeleteUser" asp-route-orderid="@user.Id" onclick="return confirm('Итгэлтэй байна уу?')">Арилгах</a>
+							</td>
+						}
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+</div>

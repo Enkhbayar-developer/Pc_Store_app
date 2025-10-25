@@ -1,0 +1,49 @@
+﻿@using My_Graduation_Project_BuildYourPC_Rework.ViewModels;
+@model RegisterViewModel;
+@{
+	ViewData["Title"] = "Бүртгүүлэх";
+	Layout = "~/Views/Shared/_AccountLayout.cshtml";
+}
+<div class="account-container">
+	<div class="account-box">
+		<h2 class="text-center mb-4">Бүртгүүлэх</h2>
+		<form asp-action="Register" method="post">
+			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+			<div class="mb-3">
+				<label asp-for="Name" class="form-label">Хэрэглэгчийн нэр</label>
+				<input asp-for="Name" class="form-control" />
+				<span asp-validation-for="Name" class="text-danger"></span>
+			</div>
+			<div class="mb-3">
+				<label asp-for="Email" class="form-label">Эмайл</label>
+				<input asp-for="Email" class="form-control" />
+				<span asp-validation-for="Email" class="text-danger"></span>
+			</div>
+			<div class="mb-3">
+				<label asp-for="Password" class="form-label">Нууц үг</label>
+				<input asp-for="Password" class="form-control" />
+				<span asp-validation-for="Password" class="text-danger"></span>
+			</div>
+			<div class="mb-3">
+				<label asp-for="ConfirmPassword" class="form-label">Нууц үг давтах</label>
+				<input asp-for="ConfirmPassword" class="form-control" />
+				<span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+			</div>
+			<div class="text-center align-items-center">
+				<input type="submit" value="Бүртгүүлэх" class="btn btn-primary w-100 p-2" />
+				<a>Эсвэл</a><br />
+				<a type="button" asp-controller="Account" asp-action="Login" class="btn btn-success w-100 p-2">Нэвтрэх</a>
+			</div>
+			<div class="text-center mt-3">
+				<a asp-controller="Home" asp-action="Index" class="text-decoration-none mt-3">Буцах</a>
+			</div>
+		</form>
+	</div>
+</div>
+
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial.cshtml");
+	}
+}

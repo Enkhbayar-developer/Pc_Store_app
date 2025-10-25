@@ -1,0 +1,78 @@
+﻿@model List<OrderDetails>
+
+@{
+    ViewData["Title"] = "Админ цонх";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<a asp-controller="Admin" asp-action="Index" class="text-decoration-none text-black btn btn-light mt-3"><img src="~/icon/back.png" style="width:20px;height:20px;"/>Буцах</a>
+
+<form class="col-6 col-lg-3 mb-2 mb-lg-0 me-lg-auto mt-3" role="search" asp-action="SearchOrder" asp-controller="Admin" style="display:flex;">
+    <input name="searchstring" type="search" class="form-control" placeholder="Хэрэглэгчийн ID-аар хайх..." aria-label="Search" required>
+    <button class="btn btn-dark" type="submit"><img src="~/icon/search.png" style="width:25px;height:25px;" /></button>
+</form>
+
+<div class="container my-5">
+    <h1 class="text-center mb-4">Бүх захиалгууд</h1>
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="table-primary">
+                <tr>
+                    <th scope="col">id</th>
+                    <th scope="col">Хэрэглэгчийн id</th>
+                    <th scope="col">Захиалгын дугаар</th>
+                    <th scope="col">Нийт дүн</th>
+                    <th scope="col">Утасны дугаар</th>
+                    <th scope="col">Дүүрэг</th>
+                    <th scope="col">Хороо</th>
+                    <th scope="col">Хаяг</th>
+                    <th scope="col">Огноо</th>
+                    <th scope="col">Үйл явц</th>
+                    <th scope="col">Үйл явц удирдлага</th>
+                    <th scope="col">Үйлдэл</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach(var order in Model)
+                {
+                    <tr>
+                        <td>@order.id</td>
+                        <td>@order.UserId</td>
+                        <td>@order.OrderNumber</td>
+                        <td>@order.Amount</td>
+                        <td>@order.PhoneNumber</td>
+                        <td>@order.ShipDistrict</td>
+                        <td>@order.ShipCommitee</td>
+                        <td>@order.ShipAddress</td>
+                        <td>@order.PaymentDate</td>
+                        <td>@order.Process</td>
+                        <td>
+                            @if(order.Process == "Completed")
+                            {
+                                <p class="text-success">Хүргэгдсэн</p>
+                            }
+                            else if(order.Process == "Canceled")
+                            {
+                                <p class="text-danger">Цуцлагдсан</p>
+                            }
+                            else if(order.Process == "Shipping")
+                            {
+                                <a class="btn btn-sm btn-danger" onclick="return confirm('Үйлдэлээ баталгаажуулна уу!')" asp-controller="Admin" asp-action="ProcessCancel" asp-route-id="@order.id">Цуцлах</a>
+                                <a class="btn btn-sm btn-success mt-1" onclick="return confirm('Үйлдэлээ баталгаажуулна уу!')" asp-controller="Admin" asp-action="ProcessCompleted" asp-route-id="@order.id">Хүргэсэн</a>
+                            }
+                            else
+                            {
+                                <a class="btn btn-sm btn-danger" onclick="return confirm('Үйлдэлээ баталгаажуулна уу!')" asp-controller="Admin" asp-action="ProcessCancel" asp-route-id="@order.id">Цуцлах</a>
+                                <a class="btn btn-sm btn-primary mt-1" onclick="return confirm('Үйлдэлээ баталгаажуулна уу!')" asp-controller="Admin" asp-action="ProcessShipping" asp-route-id="@order.id">Хүргэж байна</a>
+                                <a class="btn btn-sm btn-success mt-1" onclick="return confirm('Үйлдэлээ баталгаажуулна уу!')" asp-controller="Admin" asp-action="ProcessCompleted" asp-route-id="@order.id">Хүргэсэн</a>
+                            }
+                        </td>
+                        <td>
+                            <a class="btn btn-sm btn-danger" asp-controller="Admin" asp-action="DeleteOrder" asp-route-orderid="@order.id" onclick="return confirm('Итгэлтэй байна уу?')">Арилгах</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

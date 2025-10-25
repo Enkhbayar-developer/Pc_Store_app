@@ -1,0 +1,67 @@
+﻿@using My_Graduation_Project_BuildYourPC_Rework.ViewModels;
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Profile";
+}
+@if (TempData["StatusMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["StatusMessage"]
+    </div>
+}
+<a asp-controller="Payment" asp-action="MyOrders" class="btn btn-primary text-decoration-none text-white"><img src="~/icon/orderhistory.png" style="width:25px;height:25px;"/>Миний захиалгууд</a>
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white text-center">
+                <h5>Хэрэглэгчийн мэдээлэл</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="FullName" class="form-label">Нэр</label>
+                        <input asp-for="FullName" class="form-control" placeholder="Нэрээ оруулна уу" />
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="UserName" class="form-label">Хэрэглэгчийн нэр</label>
+                        <input asp-for="UserName" class="form-control" placeholder="Хэрэглэгчийн нэр оруулна уу" />
+                        <span asp-validation-for="UserName" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Email" class="form-label">Эмайл</label>
+                        <input asp-for="Email" class="form-control" readonly />
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="PhoneNumber" class="form-label">Утасны дугаар</label>
+                        <input asp-for="PhoneNumber" class="form-control" placeholder="Утасны дугаар оруулна уу" />
+                        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                    </div>
+
+                    @* Uncomment if Profile Picture upload is required *@
+                    @* <div class="form-group mb-3">
+                        <label asp-for="ProfilePicture" class="form-label">Profile Picture</label>
+                        <input asp-for="ProfilePicture" type="file" class="form-control" accept="image/*" />
+                        <span asp-validation-for="ProfilePicture" class="text-danger"></span>
+                    </div> *@
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary w-100">Хадгалах</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

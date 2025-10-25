@@ -1,0 +1,20 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<Users> signInManager;
+
+<ul class="navbar-nav ms-auto d-flex">
+	@if(signInManager.IsSignedIn(User))
+	{
+	    <li class="nav-item">
+			<a class="nav-link text-dark" asp-controller="Account" asp-action="Logout" style="border:1px solid black;color:black;padding:10px 20px;">Гарах<img src="~/icon/exiticon.png" style="width:25px;height:25px;"/></a>
+		</li>
+	}
+	else
+	{
+		<li class="nav-item">
+			<a class="nav-link text-dark" asp-controller="Account" asp-action="Login" style="border:1px solid black;padding:11px 20px;">Нэвтрэх</a>
+		</li>
+		@* <li class="nav-item">
+			<a class="nav-link text-dark" asp-controller="Account" asp-action="Register">Бүртгүүлэх</a>
+		</li> *@
+	}
+</ul>

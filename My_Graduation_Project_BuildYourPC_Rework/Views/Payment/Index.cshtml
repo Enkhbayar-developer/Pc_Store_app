@@ -1,0 +1,86 @@
+﻿@using My_Graduation_Project_BuildYourPC_Rework.ViewModels;
+@model OrderDetailsViewModel
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <!-- Захиалгын мэдээлэл -->
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Захиалгын мэдээлэл</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group mb-3">
+                        @* <li class="list-group-item d-flex justify-content-between">
+                            <span>Product 1</span>
+                            <span>$25.00</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Product 2</span>
+                            <span>$15.00</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Shipping</span>
+                            <span>$5.00</span>
+                        </li> *@
+                        <li class="list-group-item d-flex justify-content-between fw-bold">
+                            <span>Total</span>
+                            <span>@(ViewBag.TotalPrice)₮</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <!-- Төлбөрийн мэдээлэл -->
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Төлбөрийн мэдээлэл</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <div class="mb-3">
+                            <label for="cardholderName" class="form-label">Утасны дугаар</label>
+                            <input class="form-control" id="cardholderName" placeholder="Утасны дугаараа оруулна уу" asp-for="PhoneNumber" required>
+                            <span asp-validation-for="PhoneNumber"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cardholderName" class="form-label">Дүүрэг</label>
+                            <input class="form-control" id="cardholderName" placeholder="Дүүрэг оруулна уу" asp-for="ShipDistrict" required>
+                            <span asp-validation-for="ShipDistrict"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cardholderName" class="form-label">Хороо</label>
+                            <input class="form-control" id="cardholderName" placeholder="Хороо оруулна уу" asp-for="ShipCommitee" required>
+                            <span asp-validation-for="ShipCommitee"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cardholderName" class="form-label">Хаяг</label>
+                            <input class="form-control" id="cardholderName" placeholder="Хүргэлт хийгдэх хаягаа оруулна уу" asp-for="ShipAddress" required>
+                            <span asp-validation-for="ShipAddress"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cardholderName" class="form-label">Карт эзэмшигчийн нэр</label>
+                            <input class="form-control" id="cardholderName" placeholder="Нэрээ оруулна уу" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cardNumber" class="form-label">Картын дугаар</label>
+                            <input class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="expiryDate" class="form-label">Дуусах хугацаа</label>
+                                <input class="form-control" name="expiry_date" placeholder="MM/YY" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="cvv" class="form-label">CVV</label>
+                                <input class="form-control" id="cvv" placeholder="123" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 mt-4" asp-route-total="@ViewBag.TotalPrice">Төлөх @(ViewBag.TotalPrice)₮</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

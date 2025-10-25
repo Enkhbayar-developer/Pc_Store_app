@@ -1,0 +1,144 @@
+﻿@model List<Products>
+@{
+	Pager pager = new Pager();
+
+	int pageNo = 0;
+
+	if(ViewBag.Pager != null)
+	{
+		pager = ViewBag.Pager;
+		pageNo = pager.CurrentPage;
+	}
+}
+<style>
+	/* Card styling */
+	.product-card {
+	width: 300px;
+	height: auto;
+	border: 1px solid #e0e0e0;
+	border-radius: 8px;
+	overflow: hidden;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+	font-family: Arial, sans-serif;
+	transition: transform 0.3s ease;
+	}
+
+	.product-card:hover {
+	transform: scale(1.05);
+	}
+
+
+	.product-image img {
+	width: 100%;
+	height: auto;
+	}
+
+
+	.product-details {
+	padding: 16px;
+	}
+
+	.product-title {
+	font-size: 16px;
+	font-weight: bold;
+	margin-bottom: 8px;
+	}
+
+	.product-price {
+	font-size: 18px;
+	color: #27ae60;
+	margin-bottom: 8px;
+	}
+
+	.product-brand {
+	font-size: 14px;
+	color: #555;
+	}
+</style>
+<body>
+	<div>
+		<div class="row mb-3">
+			@if (Model.Count > 0)
+			{
+				@foreach (var product in Model)
+				{
+					<div class="col-md-3 themed-grid-col m-3 product-card" style="border-radius:10px;">
+						<div class="product-image" style="display:flex;align-items:center;height:333px;background-size:contain;">
+							<img src="/products/@product.ImageFileName" width="100" style="display:flex;align-items:center;" />
+						</div>
+						<div class="product-details">
+							<a class="product-title" asp-controller="Home" asp-action="ProductInfo" asp-route-productId="@product.ID">@product.ProductName</a>
+						</div>
+						<hr />
+						<div style="display:flex;justify-content:space-between;">
+							<p class="product-price mt-2">@(product.ProductPrice)₮</p>
+							@if(product.StockQuantity == 0)
+							{
+								<p class="text-danger mt-2">Үлдэгдэл дууссан!</p>
+								@* <button asp-controller="Cart" asp-action="AddToCart" asp-route-productId="@product.ID" class="btn btn-primary mb-3" disabled><img src="~/icon/cartwhite.png" /></button> *@
+							}
+							else if(product.StockQuantity < 3){
+								<p class="text-warning mt-2">Үлдэгдэл : @(product.StockQuantity)</p>
+								<a asp-controller="Cart" asp-action="AddToCart" asp-route-productId="@product.ID" class="btn btn-primary mb-3"><img src="~/icon/cartwhite.png" /></a>
+							}
+							else
+							{
+								<a asp-controller="Cart" asp-action="AddToCart" asp-route-productId="@product.ID" class="btn btn-primary mb-3"><img src="~/icon/cartwhite.png" /></a>
+							}
+
+						</div>
+
+					</div>
+					@* <span>@product.ID</span> *@
+					@* <td>@product.ProductDescription</td> *@
+					@* <td>@product.ProductType</td> *@
+					@* <td>@product.ProductBrand</td> *@
+					@* <td>@product.StockQuantity</td> *@
+					@* <td>@product.CreatedDate.ToString("MM/dd/yyyy")</td>
+			<td>@product.ModifiedDate.ToString("MM/dd/yyyy")</td>
+			<td style="white-space:nowrap">
+				<a class="btn btn-primary btn-sm" asp-controller="Admin" asp-action="Edit" asp-route-id="@product.ID">Edit</a>
+				<a class="btn btn-danger btn-sm" asp-controller="Admin" asp-action="Delete" asp-route-id="@product.ID" onclick="return confirm('Are you sure?')">Delete</a>
+			</td> *@
+				}
+			}
+			else
+			{
+				<h1>Бүтээгдэхүүн олдсонгүй</h1>
+			}
+		</div>
+	</div>
+	<div class="container">
+		@if(pager.TotalPages > 0)
+		{
+			<ul class="pagination justify-content-end">
+				@if (pager.CurrentPage > 1)
+				{
+					<li class="page-item">
+						<a class="page-link" asp-controller="Home" asp-action="ProductDisplay" asp-route-page="1">Эхний</a>
+					</li>
+					<li>
+						<a class="page-link" asp-controller="Home" asp-action="ProductDisplay" asp-route-page="@(pager.CurrentPage-1)"><img src="~/icon/doublearrowleft.png" style="width:20px;height:20px;" /></a>
+					</li>
+				}
+
+				@for(var pge = pager.StartPage; pge <= pager.EndPage;pge++)
+				{
+					<li class="page-item @(pge == pager.CurrentPage ? "active" : "")">
+						<a class="page-link" asp-controller="Home" asp-action="ProductDisplay" asp-route-page="@pge">@pge</a>
+					</li>
+				}
+
+				@if(pager.CurrentPage < pager.TotalPages)
+				{
+					<li class="page-item">
+						<a class="page-link" asp-controller="Home" asp-action="ProductDisplay" asp-route-page="@(pager.CurrentPage + 1)"><img src="~/icon/doublearrowright.png" style="width:20px;height:20px;"/></a>
+					</li>
+					<li>
+						<a class="page-link" asp-controller="Home" asp-action="ProductDisplay" asp-route-page="@(pager.TotalPages)">Сүүлийн</a>
+					</li>
+				}
+			</ul>
+		}
+	</div>
+</body>

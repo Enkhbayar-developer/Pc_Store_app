@@ -1,0 +1,14 @@
+﻿@model OrderDetails
+<div class="container d-flex flex-column align-items-center justify-content-center vh-100">
+    <div class="card text-center shadow-lg">
+        <div class="card-body p-5">
+            <div class="text-success mb-3">
+                <i class="bi bi-check-circle-fill" style="font-size: 3rem;"></i>
+            </div>
+            <h1 class="card-title">Төлбөр амжилттай</h1>
+            <p class="card-text my-3">Манайхыг сонгосон танд баярлалаа. Таны шилжүүлэг амжилттай боллоо.</p>
+            <p class="fw-bold">Захиалгын дугаар: @Model.OrderNumber</p>
+            <a asp-controller="Payment" asp-action="MyOrders" class="btn btn-primary mt-4">Захиалгуудаа харах</a>
+        </div>
+    </div>
+</div>

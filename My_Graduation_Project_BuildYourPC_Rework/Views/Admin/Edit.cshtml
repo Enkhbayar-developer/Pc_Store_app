@@ -1,0 +1,188 @@
+﻿@using My_Graduation_Project_BuildYourPC_Rework.ViewModels
+@model ProductViewModel
+
+@{
+	ViewData["Title"] = "Админ цонх";
+	Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<a asp-controller="Admin" asp-action="Index" class="text-decoration-none text-black btn btn-light mt-3"> <img src="~/icon/back.png" style="width:20px;height:20px;" />Буцах</a>
+
+<div class="row col-12 mt-3" style="width:1000px;">
+	<div class="col-lg-12 mx-auto rounded border p-3">
+		<h2 class="text-center mb-5">Бүтээгдэхүүний мэдээлэл засварлах</h2>
+
+		<form asp-action="Edit" method="post" enctype="multipart/form-data">
+			<div class="row mb-3">
+				<label class="col-sm-4 col-form-label">ID</label>
+				<div class="col-sm-8">
+					<input class="form-control-plaintext" readonly value="@ViewData["ProductID"]" />
+				</div>
+			</div>
+			<div class="row mb-3">
+				<label class="col-sm-4 col-form-label">Нэр</label>
+				<div class="col-sm-8">
+					<input class="form-control" asp-for="ProductName" />
+					<span asp-validation-for="ProductName" class="text-danger"></span>
+				</div>
+			</div>
+			<div class="row mb-3">
+				<label class="col-sm-4 col-form-label">Тайлбар</label>
+				<div class="col-sm-8">
+					<textarea class="form-control" rows="4" placeholder="" minlength="10" asp-for="ProductDescription"></textarea>
+					<span asp-validation-for="ProductDescription" class="text-danger"></span>
+				</div>
+			</div>
+			<div class="row mb-3">
+				<label class="col-sm-4 col-form-label">Төрөл</label>
+				<div class="col-sm-8">
+					<select class="form-select" asp-for="ProductType">
+						<option value="Computer">Компьютер</option>
+						<option value="GraphicsCard">График карт</option>
+						<option value="CPU">Процессор(cpu)</option>
+						<option value="CPUFan">Хөргүүр(cpu)</option>
+						<option value="MotherBoard">Эх хавтан</option>
+						<option value="RAM">Шуурхай санах ой</option>
+						<option value="SSD">Хард диск(SSD/NVME)</option>
+						<option value="HDD">Хард диск(HDD)</option>
+						<option value="PowerSupply">Тэжээлий блок</option>
+						<option value="Case">Кейс</option>
+						<option value="Monitor">Дэлгэц</option>
+						<option value="Mouse">Хулгана</option>
+						<option value="Keyboard">Гар</option>
+						<option value="Headset">чихэвч</option>
+						<option value="MousePad">Хулганы пад</option>
+						<option value="Microphone">Микрофон</option>
+						<option value="WebCamera">Веб камер</option>
+						<option value="Speaker">Спикер</option>
+						<option value="Controller">Контроллер</option>
+						<option value="Software">Үйлдлийн систем</option>
+						<option value="ConsoleGame">Консоль тоглоом</option>
+						<option value="Programm">Программ</option>
+						<option value="ExternalHard">Нэмэлт хард</option>
+						<option value="CaseFan">Кейсны сэнс</option>
+						<option value="FanControl">Сэнсний удирдлага</option>
+						<option value="ThermalPaste">Thermal paste</option>
+						<option value="Notebook">Зөөврийн компьютер</option>
+						<option value="Console">Консоль</option>
+						<option value="Tablet">Таблет</option>
+						<option value="Phone">Гар утас</option>
+						<option value="MobileAccessories">Дагалдах хэрэгсэл(утас)</option>
+					</select>
+				</div>
+			</div>
+			<div class="row mb-3">
+				<label class="col-sm-4 col-form-label">Брэнд</label>
+				<div class="col-sm-8">
+					<select class="form-select" asp-for="ProductBrand">
+						<option value="GamingPC">Gaming компьютер</option>
+						<option value="OfficePC">Office компьютер</option>
+						<option value="Nvidia">Nvidia</option>
+						<option value="AMD">AMD</option>
+						<option value="Intel">Intel</option>
+						<option value="Apple">Apple</option>
+						<option value="Acer">Acer</option>
+						<option value="ADataXPG">AData XPG</option>
+						<option value="AOC">AOC</option>
+						<option value="Antec">Antec</option>
+						<option value="Aigo">Aigo</option>
+						<option value="Apacer">Apacer</option>
+						<option value="Asus">Asus</option>
+						<option value="AsusROG">Asus republic of gamers</option>
+						<option value="Asrock">Asrock</option>
+						<option value="Alienware">Alienware</option>
+						<option value="BenqZowie">Benq zowie</option>
+						<option value="Bose">Bose</option>
+						<option value="Biostar">Biostar</option>
+						<option value="Bequiet">Be quiet!</option>
+						<option value="Canon">Canon</option>
+						<option value="CoolerMaster">Cooler Master</option>
+						<option value="Corsair">Corsair</option>
+						<option value="Crucial">Crucial</option>
+						<option value="Dell">Dell</option>
+						<option value="DeepCool">Deep Cool</option>
+						<option value="Evga">Evga</option>
+						<option value="Gigabyte">Gigabyte</option>
+						<option value="GSkill">G Skill</option>
+						<option value="HyperX">HyperX</option>
+						<option value="JBL">JBL</option>
+						<option value="Logitech">Logitech</option>
+						<option value="LianLi">Lian Li</option>
+						<option value="MSI">MSI</option>
+						<option value="Micron">Micron</option>
+						<option value="NZXT">NZXT</option>
+						<option value="Noctua">Noctua</option>
+						<option value="Phanteks">Phanteks</option>
+						<option value="Razer">Razer</option>
+						<option value="Samsung">Samsung</option>
+						<option value="Sandisk">Sandisk</option>
+						<option value="Seasonic">Seasonic</option>
+						<option value="Seagate">Seagate</option>
+						<option value="Sony">Sony</option>
+						<option value="SteelSeries">Steel Series</option>
+						<option value="TPLink">Tp link</option>
+						<option value="Transcend">Transcend</option>
+						<option value="Toshiba">Toshiba</option>
+						<option value="Thermaltake">Thermaltake</option>
+						<option value="VGN">VGN</option>
+						<option value="Zotac">Zotac</option>
+						<option value="WesternDigital">Western Digital</option>
+						<option value="Zalman">Zalman</option>
+					</select>
+				</div>
+			</div>
+			<div class="row mb-3">
+				<label class="col-sm-4 col-form-label">Үнэ</label>
+				<div class="col-sm-8">
+					<div class="input-group">
+						<span class="input-group-text">₮</span>
+						<input type="number" class="form-control" placeholder="0.00" min="0" asp-for="ProductPrice" />
+						<span asp-validation-for="ProductPrice" class="text-danger"></span>
+					</div>
+				</div>
+			</div>
+			<div class="row mb-3">
+				<label class="col-sm-4 col-form-label">Тоо ширхэг</label>
+				<div class="col-sm-8">
+					<div class="input-group">
+						<span class="input-group-text">ш</span>
+						<input type="number" class="form-control" placeholder="0.00" min="0" asp-for="StockQuantity" />
+						<span asp-validation-for="StockQuantity" class="text-danger"></span>
+					</div>
+				</div>
+			</div>
+
+			<div class="row mb-3">
+				<div class="offset-sm-4 col-sm-8">
+					<img src="~/products/@ViewData["ImageFileName"]" width="150" />
+				</div>
+			</div>
+
+			<div class="row mb-3">
+				<label class="col-sm-4 col-form-label">Зураг</label>
+				<div class="col-sm-8">
+					<input class="form-control" asp-for="ImageFile" />
+					<span asp-validation-for="ImageFile" class="text-danger"></span>
+				</div>
+			</div>
+
+			<div class="row mb-3">
+				<label class="col-sm-4 col-form-label">Үүсгэсэн огноо</label>
+				<div class="col-sm-8">
+					<input class="form-control-plaintext" readonly value="@ViewData["CreatedDate"]" />
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="offset-sm-4 col-sm-4 d-grid">
+					<button type="submit" class="btn btn-primary">Засварлах</button>
+				</div>
+				<div class="col-sm-4 d-grid">
+					<a class="btn btn-outline-primary" asp-controller="Admin" asp-action="Index" role="button">
+						Cancel
+					</a>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

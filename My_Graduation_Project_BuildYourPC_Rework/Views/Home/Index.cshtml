@@ -1,0 +1,358 @@
+﻿<html>
+    <head>
+    <link rel="stylesheet" href="~/css/Home.css" />
+    <style>
+        .brand-ticker:hover {
+            animation-play-state: paused;
+        }
+
+        .brand-ticker {
+            font-size: 15px;
+            padding-block: 8px;
+            /* border-block: 1px solid; */
+            overflow: hidden;
+            user-select: none;
+            --gap: 20px;
+            display: flex;
+            gap: var(--gap);
+        }
+
+            .brand-ticker ul {
+                list-style: none;
+                flex-shrink: 0;
+                min-width: 100%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: var(--gap);
+                animation: scroll 50s linear infinite;
+            }
+    </style>
+    </head>
+    <body>
+    <div class="slider">
+        <div class="slides">
+            <img src="~/images/image1.jpg" alt="Image #1" class="slide" />
+            <img src="~/images/image2.jpg" alt="Image #2" class="slide" />
+            <img src="~/images/image3.png" alt="Image #3" class="slide" />
+        </div>
+        <button class="prev" onclick="prevSlide()">&#10094</button>
+        <button class="next" onclick="nextSlide()">&#10095</button>
+    </div>
+    <div class="brand-ticker">
+        <ul>
+            <li style="background-size:contain;" class="minus">
+                <a><img src="~/brandlogo/acer-seeklogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/adatalogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/aigologo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/alienwarelogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/amdlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/anteclogo.png" style="width:100px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/aoclogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/apacerlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/asrocklogopng.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/asuslogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/asusroglogo.png" style="width:100px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/benqzowielogo.png" style="width:100px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/bequietlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/biostarlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/boselogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/canonlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/coolermasterlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/corsairlogo.png" style="width:100px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/cruciallogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/deepcoollogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/delllogo.png" style="width:100px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/evgalogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/gigabytelogo.png" style="width:100px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/GSkilllogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/HyperXlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/intellogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/JBLLogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/LianLILogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/Logitechlogo.png" style="width:100px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/MicronLogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/msilogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/Noctualogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/nvidialogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/nzxtlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/phantekslogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/Razerlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/Samsunglogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/Sandisklogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/Seagatelogo.png" style="width:100px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/Seasoniclogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/sonylogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/Steelserieslogo.png" style="width:100px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/Thermaltakelogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/toshibalogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/tplinklogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/transcendlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/vgnlogo.jfif" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/WesternDigitallogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/zalmanlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/zotaclogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+        </ul>
+
+
+        <ul aria-hidden="true">
+            <li style="background-size:contain;" class="minus">
+                <a><img src="~/brandlogo/acer-seeklogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/adatalogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/aigologo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/alienwarelogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/amdlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/anteclogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/aoclogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/apacerlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/asrocklogopng.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/asuslogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/asusroglogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/benqzowielogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/bequietlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/biostarlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/boselogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/canonlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/coolermasterlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/corsairlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/cruciallogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/deepcoollogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/delllogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/evgalogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/gigabytelogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/GSkilllogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/HyperXlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/intellogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/JBLLogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/LianLILogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/Logitechlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/MicronLogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/msilogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/Noctualogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/nvidialogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/nzxtlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/phantekslogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/Razerlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/Samsunglogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/Sandisklogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/Seagatelogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/Seasoniclogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/sonylogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/Steelserieslogo.png" style="width:100px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/Thermaltakelogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/toshibalogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/tplinklogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/transcendlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/vgnlogo.jfif" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/WesternDigitallogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/zalmanlogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+            <li style="background-size:contain;" class="plus">
+                <a><img src="~/brandlogo/zotaclogo.png" style="width:150px;height:50px;" /></a>
+            </li>
+        </ul>
+    </div>
+    <h1>Манай дэлгүүрт</h1>
+    <div class="row mb-3 text-center">
+        <div class="col-sm-4 themed-grid-col" style="position:relative;"><img src="~/images/gamingpcposter.png" width="300px"/><h2 style="position:absolute;top:50px;left:30px;">Угсрагдсан пс</h2></div>
+        <div class="col-sm-4 themed-grid-col" style="position:relative;"><img src="~/images/componentposter.png" width="300px"/><h2 style="position:absolute;top:50px;left:30px;">Дагалдах хэрэгсэл</h2></div>
+        <div class="col-sm-4 themed-grid-col" style="position:relative;"><img src="~/images/brandposter.png" width="300px"/><h2 style="position:absolute;top:50px;left:30px;">Алдартай брэндүүд</h2></div>
+    </div>
+    <script src="~/js/Home.js"></script>
+    </body>
+</html>

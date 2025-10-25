@@ -1,0 +1,104 @@
+﻿@model Products
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        .product-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+            .product-header img {
+                max-width: 300px;
+                border-radius: 8px;
+            }
+
+        .product-details {
+            flex: 1;
+            margin-left: 20px;
+        }
+
+        .product-title {
+            font-size: 2rem;
+            color: #333;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            color: #e67e22;
+            margin: 10px 0;
+        }
+
+        .product-description {
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            color: #fff;
+            background-color: #007bff;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+            .btn:hover {
+                background-color: #0056b3;
+            }
+            .stock{
+                display:flex;
+            }
+    </style>
+    <div class="container" style="height:1000px;">
+        <div class="product-header">
+            <img src="~/products/@Model.ImageFileName" alt="Product Image">
+            <div class="product-details">
+                <h1 class="product-title">@Model.ProductName</h1>
+                <p class="product-price">@(Model.ProductPrice)₮</p>
+                <div class="stock">
+                    <h5>Үлдэгдэл :  </h5>
+                    @if(Model.StockQuantity > 0)
+                    {
+                        <h5>Боломжтой</h5>
+                    }
+                    else{
+                        <h5>Дууссан</h5>
+                    }
+                </div>
+                <p class="product-description">
+                    @Model.ProductDescription
+                </p>
+            @if(Model.StockQuantity == 0)
+            {
+                <button asp-controller="Cart" asp-action="AddToCart" asp-route-productId="@Model.ID" class="btn btn-primary" disabled>Сагсанд нэмэх</button>
+            }
+            else
+            {
+                <a asp-controller="Cart" asp-action="AddToCart" asp-route-productId="@Model.ID" class="btn btn-primary">Сагсанд нэмэх</a>
+            }
+            
+            </div>
+        </div>
+    </div>
